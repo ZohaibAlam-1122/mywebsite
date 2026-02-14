@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | Mellional IT Solutions</title>
+<meta name="description" content="Explore our comprehensive IT services – web development, mobile apps, cloud solutions, cybersecurity, data analytics, and 24/7 support.">
+
+<!-- Bootstrap & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#0072c6; --secondary:#00b0f0; --dark:#0a1d37; --light:#f8f9fa;
+  --gradient:linear-gradient(135deg,#0072c6,#00b0f0);
+}
+*{margin:0; padding:0; box-sizing:border-box;}
+body{font-family:'Inter',sans-serif; background:#f8f9fa; color:#333; line-height:1.8; overflow-x:hidden;}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;}
+
+/* Navbar - Right Aligned with Equal Gap */
+.navbar{background:rgba(10,29,55,0.95)!important; backdrop-filter:blur(15px); padding:1rem 0; box-shadow:0 5px 25px rgba(0,0,0,0.15); transition:0.4s; z-index:9999;}
+.navbar.scrolled{padding:0.7rem 0; background:rgba(10,29,55,0.98)!important;}
+.navbar-brand{font-weight:900; font-size:clamp(1.6rem, 5vw, 1.8rem); color:#fff!important;}
+.navbar-brand span{color:var(--secondary);}
+
+.navbar-nav {gap: 2rem;}
+.nav-link{color:#ddd!important; font-weight:600; padding:0.5rem 1rem !important; position:relative; transition:0.4s; white-space:nowrap;}
+.nav-link::after{content:''; position:absolute; width:0; height:3px; bottom:-6px; left:50%; background:var(--secondary); transition:0.4s; transform:translateX(-50%);}
+.nav-link:hover::after, .nav-link.active::after{width:90%;}
+.nav-link:hover, .nav-link.active{color:var(--secondary)!important;}
+
+@media (max-width:991px) {
+  .navbar-nav {gap: 1rem; padding: 1rem 0; text-align: center;}
+  .nav-link {padding: 0.8rem 0 !important;}
+}
+
+/* Services Hero Banner */
+.services-hero{
+  height:70vh; min-height:500px;
+  background:linear-gradient(rgba(10,29,55,0.85), rgba(0,114,198,0.75)), 
+              url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center; text-align:center; color:white;
+}
+.services-hero h1{
+  font-size:clamp(2.8rem, 8vw, 4.2rem); font-weight:900;
+  background:linear-gradient(90deg,#00b0f0,#fff,#00b0f0);
+  background-clip:text;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.services-hero p{font-size:clamp(1.1rem, 4vw, 1.3rem); max-width: 700px; margin:1.5rem auto; opacity:0.95; text-align: center;}
+
+/* Section Title */
+.section-title{text-align:center; margin-bottom:4rem;}
+.section-title h2{font-size:2.8rem; font-weight:800; color:var(--dark); position:relative; display:inline-block;}
+.section-title h2::after{content:''; position:absolute; width:100%; height:5px; background:var(--gradient); bottom:-15px; left:0; border-radius:3px;}
+.section-title p{max-width:700px; margin:1.5rem auto 0; color:#666;}
+
+/* Service Cards */
+.service-card{
+  background:white; padding:2.5rem; border-radius:20px; text-align:center; box-shadow:0 15px 35px rgba(0,0,0,0.1); transition:0.5s; height:100%; border:1px solid #eee;
+}
+.service-card:hover{transform:translateY(-10px); box-shadow:0 25px 50px rgba(0,0,0,0.18);}
+.service-icon{
+  width:80px; height:80px; background:var(--gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:2rem; color:white; box-shadow:0 10px 25px rgba(0,114,198,0.3);
+}
+
+/* Footer */
+footer{background:var(--dark); color:#ddd; padding:4rem 0 2rem;}
+footer h5{color:#fff; margin-bottom:1.5rem; font-weight:700;}
+footer a{color:var(--secondary); text-decoration:none; transition:0.3s;}
+footer a:hover{color:white;}
+.social-icons a{font-size:1.4rem; margin:0 8px; color:#ddd; transition:0.3s;}
+.social-icons a:hover{color:var(--secondary); transform:translateY(-5px);}
+footer hr{border-color:rgba(255,255,255,0.2);}
+footer .btn-primary{background:var(--gradient); border:none; border-radius:50px;}
+
+html{scroll-behavior:smooth;}
+
+@media(max-width:768px){
+  .services-hero h1{font-size:2.8rem;}
+}
+.navbar-toggler {
+  border: 2px solid white;   /* White border set karo */
+  outline: none;             /* Black outline remove karo */
+  box-shadow: none;          /* Extra shadow remove karo */
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar - Services Active -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Mellional <span>IT</span> Solutions</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Services Hero Banner -->
+<section class="services-hero">
+  <div class="container text-center" data-aos="fade-up">
+    <h1>Our Services</h1>
+    <p>Delivering cutting-edge IT solutions to accelerate your business growth and digital transformation</p>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Comprehensive IT Solutions</h2>
+      <p>We offer end-to-end technology services designed to meet modern business needs</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h4>Web Development</h4>
+          <p>Custom, responsive websites and powerful web applications built with the latest technologies like React, Vue, Node.js, and modern frameworks for optimal performance and user experience.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Mobile App Development</h4>
+          <p>Native and cross-platform mobile applications for iOS and Android using Flutter, React Native, Swift, and Kotlin – delivering fast, beautiful, and feature-rich apps.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cloud"></i></div>
+          <h4>Cloud Solutions</h4>
+          <p>Scalable cloud infrastructure setup, migration, and management on AWS, Azure, Google Cloud – including serverless architecture, DevOps, and cost optimization.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Cybersecurity</h4>
+          <p>Comprehensive security assessments, penetration testing, threat monitoring, compliance support, and proactive protection strategies to safeguard your digital assets.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h4>Data Analytics & BI</h4>
+          <p>Advanced data solutions including big data processing, business intelligence dashboards (Power BI, Tableau), machine learning insights, and predictive analytics.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h4>IT Support & Maintenance</h4>
+          <p>24/7 technical support, system monitoring, regular updates, bug fixes, and dedicated maintenance to ensure your systems run smoothly at all times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Why Choose Mellional</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-award fa-3x mb-3" style="color:var(--primary);"></i>
+        <h5>Expert Team</h5>
+        <p>Certified professionals with years of industry experience delivering high-quality solutions.</p>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-clock fa-3x mb-3" style="color:var(--secondary);"></i>
+        <h5>On-Time Delivery</h5>
+        <p>We respect deadlines and follow agile methodologies to ensure timely project completion.</p>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <i class="fas fa-dollar-sign fa-3x mb-3" style="color:var(--primary);"></i>
+        <h5>Cost Effective</h5>
+        <p>Competitive pricing with transparent costs and maximum value for your investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer - Same as index.html -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <h5>Mellional IT Solutions</h5>
+        <p>Connect. Collaborate. Succeed.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-5 col-md-12">
+        <h5>Newsletter</h5>
+        <form>
+          <input type="email" class="form-control mb-2" placeholder="Your email">
+          <button class="btn btn-primary w-100">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center mb-0">© 2025 <strong>Mellional IT Solutions</strong>. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1000, once: true });
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+</body>
+</html>

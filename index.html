@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mellional IT Solutions | Connect with Professionals</title>
+<meta name="description" content="Build your professional network, share ideas, find opportunities with Mellional IT Solutions.">
+
+<!-- Bootstrap & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#0072c6; --secondary:#00b0f0; --dark:#0a1d37; --light:#f8f9fa;
+  --gradient:linear-gradient(135deg,#0072c6,#00b0f0);
+}
+*{margin:0; padding:0; box-sizing:border-box;}
+body{font-family:'Inter',sans-serif; background:#f8f9fa; color:#333; line-height:1.8; overflow-x:hidden;}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;}
+
+/* Navbar - Equal Gap Between Items */
+.navbar{background:rgba(10,29,55,0.95)!important; backdrop-filter:blur(15px); padding:1rem 0; box-shadow:0 5px 25px rgba(0,0,0,0.15); transition:0.4s; z-index:9999;}
+.navbar.scrolled{padding:0.7rem 0; background:rgba(10,29,55,0.98)!important;}
+.navbar-brand{font-weight:900; font-size:clamp(1.6rem, 5vw, 1.8rem); color:#fff!important;}
+.navbar-brand span{color:var(--secondary);}
+
+/* Navbar Links - Perfect Spacing */
+.navbar-nav {
+  display: flex;
+  gap: 2.5rem; /* Equal gap between nav items */
+  justify-content: flex-end; 
+  width: 100%;
+}
+.nav-link{
+  color:#ddd!important; font-weight:600; padding:0.5rem 0 !important; position:relative; transition:0.4s; white-space:nowrap;
+}
+.nav-link::after{
+  content:''; position:absolute; width:0; height:3px; bottom:-6px; left:50%; background:var(--secondary); transition:0.4s; transform:translateX(-50%); border-radius:2px;
+}
+.nav-link:hover::after, .nav-link.active::after{width:90%;}
+.nav-link:hover, .nav-link.active{color:var(--secondary)!important;}
+
+/* Mobile Navbar Spacing - Items Hide Properly */
+@media (max-width:991px) {
+  .navbar-nav {
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  .nav-link {
+    text-align: center;
+    padding: 0.8rem 0 !important;
+  }
+}
+
+/* Hero Section */
+.hero{
+  height:100vh; min-height:650px;
+  background:linear-gradient(rgba(10,29,55,0.85), rgba(0,114,198,0.75)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center; text-align:center; color:white;
+}
+.hero h1{
+  font-size:clamp(2.8rem, 8vw, 4.2rem); font-weight:900;
+  background:linear-gradient(90deg,#00b0f0,#fff,#00b0f0);
+  background-clip: text;
+  -webkit-background-clip:text; 
+  color: transparent;
+  -webkit-text-fill-color:transparent;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{0%{text-shadow:0 0 20px rgba(0,176,240,0.5);}100%{text-shadow:0 0 40px rgba(0,176,240,0.8);}}
+.hero p{font-size:clamp(1.1rem, 4vw, 1.3rem); max-width:700px; margin:1.5rem auto 2.5rem; opacity:0.95;}
+.btn-hero{padding:14px 36px; border-radius:60px; font-weight:700; margin:0 10px; transition:0.5s;}
+.btn-primary{background:var(--gradient); border:none;}
+.btn-outline-light:hover{background:white; color:var(--dark);}
+
+/* Section Title */
+.section-title{text-align:center; margin-bottom:4rem;}
+.section-title h2{font-size:clamp(2.2rem, 6vw, 2.8rem); font-weight:800; color:var(--dark); position:relative; display:inline-block;}
+.section-title h2::after{content:''; position:absolute; width:100%; height:5px; background:var(--gradient); bottom:-15px; left:0; border-radius:3px;}
+.section-title p{max-width:600px; margin:1rem auto 0; color:#666;}
+
+/* Cards */
+.feature-card, .service-card{
+  background:white; padding:2.5rem; border-radius:20px; text-align:center; box-shadow:0 15px 35px rgba(0,0,0,0.1); transition:0.5s; height:100%; border:1px solid #eee;
+}
+.feature-card:hover, .service-card:hover{transform:translateY(-12px); box-shadow:0 25px 50px rgba(0,0,0,0.18);}
+.feature-icon, .service-icon{
+  width:80px; height:80px; background:var(--gradient); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:2rem; color:white; box-shadow:0 10px 25px rgba(0,114,198,0.3);
+}
+
+/* Profile Cards */
+.profile-card{background:white; border-radius:20px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.12); transition:0.4s; text-align:center;}
+.profile-card:hover{transform:translateY(-10px); box-shadow:0 25px 50px rgba(0,0,0,0.2);}
+.profile-header{height:120px; background:var(--gradient);}
+.profile-img{width:120px; height:120px; border-radius:50%; object-fit:cover; border:6px solid white; margin-top:-60px; box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+.profile-connect-btn{background:var(--gradient); color:white; border:none; padding:10px 30px; border-radius:50px; font-weight:600; transition:0.3s;}
+.profile-connect-btn:hover{transform:scale(1.05); box-shadow:0 8px 20px rgba(0,114,198,0.3);}
+
+/* Team Cards */
+.team-card{background:white; border-radius:20px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.1); transition:0.4s; text-align:center;}
+.team-card:hover{transform:translateY(-10px);}
+.team-img{width:100%; height:280px; object-fit:cover;}
+.team-info{padding:1.5rem;}
+.team-social a{color:#666; font-size:1.2rem; margin:0 8px; transition:0.3s;}
+.team-social a:hover{color:var(--secondary); transform:translateY(-3px);}
+
+/* Counters */
+.counter{font-size:3rem; font-weight:800; color:var(--primary);}
+
+/* Footer */
+footer{background:var(--dark); color:#ddd; padding:4rem 0 2rem;}
+footer h5{color:#fff; margin-bottom:1rem; font-weight:700;}
+footer a{color:var(--secondary); text-decoration:none; transition:0.3s;}
+footer a:hover{color:white;}
+.social-icons a{font-size:1.4rem; margin-right:12px; color:#ddd; transition:0.3s;}
+.social-icons a:hover{color:var(--secondary); transform:translateY(-5px);}
+footer hr{border-color:rgba(255,255,255,0.2);}
+footer .btn-primary{background:var(--gradient); border:none; border-radius:50px;}
+
+/* Responsive Adjustments */
+@media(max-width:768px){
+  .hero h1{font-size:2.8rem;}
+  .hero p{font-size:1.1rem;}
+  .section-title h2{font-size:2.2rem;}
+  .profile-img{width:100px; height:100px; margin-top:-50px;}
+  .profile-header{height:100px;}
+  .team-img{height:220px;}
+}
+
+/* Smooth Scroll */
+html{scroll-behavior:smooth;}
+
+/* Sign Up Modal - Smaller Size */
+.signup-modal .modal-content{
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,0.2);
+}
+.signup-left{
+  background:var(--gradient);
+  padding:3rem 2.5rem; /* Padding kam */
+  color:white;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.signup-left .logo{
+  width:70px;
+  height:70px;
+  background:white;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 1.5rem;
+  font-size:2.2rem;
+  color:var(--primary);
+}
+.signup-left h2{
+  font-size:2.2rem;
+  margin-bottom:0.8rem;
+}
+.signup-left p{
+  font-size:1rem;
+  opacity:0.9;
+  margin-bottom:1.5rem;
+}
+.signup-right{
+  background:white;
+  padding:3rem 2.5rem; /* Padding kam */
+}
+.signup-right h3{
+  font-size:2rem;
+  text-align:center;
+  margin-bottom:1.8rem;
+  color:var(--dark);
+}
+.interest-group{
+  margin-bottom:1.8rem;
+}
+.interest-label{
+  font-size:0.95rem;
+  color:#666;
+  margin-bottom:0.8rem;
+  display:block;
+}
+.interest-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.7rem;
+}
+.interest-btn{
+  background:#f0f8ff;
+  border:2px solid transparent;
+  padding:9px 18px;
+  border-radius:50px;
+  font-size:0.9rem;
+  cursor:pointer;
+  transition:0.3s;
+  color:#333;
+}
+.interest-btn:hover, .interest-btn.active{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+.social-signup{
+  margin:1.8rem 0;
+}
+.social-btn{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin-bottom:0.8rem;
+  border-radius:50px;
+  font-weight:600;
+  transition:0.3s;
+  text-align:center;
+}
+.social-btn.google{
+  background:#fff;
+  border:1px solid #ddd;
+  color:#333;
+}
+.social-btn.facebook{
+  background:#1877f2;
+  color:white;
+}
+.social-btn.linkedin{
+  background:#0a66c2;
+  color:white;
+}
+.social-btn i{
+  margin-right:8px;
+}
+.modal-footer .btn-send{
+  background:var(--gradient);
+  color:white;
+  border:none;
+  padding:14px 50px;
+  border-radius:60px;
+  font-weight:700;
+  width:100%;
+}
+.navbar-toggler {
+  border: 2px solid white;   /* White border set karo */
+  outline: none;             /* Black outline remove karo */
+  box-shadow: none;          /* Extra shadow remove karo */
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar with Equal Spacing -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Mellional <span>IT</span> Solutions</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container text-center" data-aos="fade-up">
+    <h1>Connect with Professionals Worldwide</h1>
+    <p>Build your professional network, share ideas, find opportunities, and grow your career with Mellional IT Solutions.</p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <button type="button" class="btn btn-primary btn-hero" data-bs-toggle="modal" data-bs-target="#signupModal">
+        Sign Up Free
+      </button>
+      <a href="#features" class="btn btn-outline-light btn-hero">Explore Features</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sign Up Modal - Smaller Size -->
+<div class="modal fade signup-modal" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"> <!-- modal-xl → modal-lg for smaller size -->
+    <div class="modal-content">
+      <div class="row g-0">
+        <!-- Left Side - Gradient -->
+        <div class="col-lg-5 signup-left">
+          <div class="logo">
+            <i class="fas fa-users"></i>
+          </div>
+          <h2>Welcome Page</h2>
+          <p>Sign up to continue access</p>
+        </div>
+        
+        <!-- Right Side - Form -->
+        <div class="col-lg-7 signup-right">
+          <div class="form-card">
+            <h3>Create Account</h3>
+            
+            <div class="interest-group">
+              <label class="interest-label">I'm interested in:</label>
+              <div class="interest-buttons">
+                <button type="button" class="interest-btn active">UX/UI design</button>
+                <button type="button" class="interest-btn">Web design</button>
+                <button type="button" class="interest-btn">Design system</button>
+                <button type="button" class="interest-btn">Graphic design</button>
+                <button type="button" class="interest-btn">Other</button>
+              </div>
+            </div>
+            
+            <form>
+              <input type="text" class="form-control" placeholder="Your name" required>
+              <input type="email" class="form-control" placeholder="Your email" required>
+              <input type="password" class="form-control" placeholder="Password" required>
+              
+              <div class="social-signup">
+                <button type="button" class="social-btn google">
+                  <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button type="button" class="social-btn facebook">
+                  <i class="fab fa-facebook-f"></i> Continue with Facebook
+                </button>
+                <button type="button" class="social-btn linkedin">
+                  <i class="fab fa-linkedin-in"></i> Continue with LinkedIn
+                </button>
+              </div>
+              
+              <div class="modal-footer border-0 p-0">
+                <button type="submit" class="btn-send">Sign up</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<section class="py-5 bg-light" id="features">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Powerful Features</h2>
+      <p>Everything you need to grow your professional network</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h4>Connect with Peers</h4>
+          <p>Find and connect with industry experts, mentors, and collaborators globally.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-share-alt"></i></div>
+          <h4>Share Posts & Updates</h4>
+          <p>Post articles, projects, and achievements to build your personal brand.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-comments"></i></div>
+          <h4>Messaging & Chat</h4>
+          <p>Real-time messaging and group chats for seamless collaboration.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+          <h4>Job Opportunities</h4>
+          <p>Discover and apply to thousands of job postings from top companies.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h4>Learning & Courses</h4>
+          <p>Access premium courses and certifications to upskill your career.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h4>Analytics & Insights</h4>
+          <p>Track profile views, engagement, and growth with detailed analytics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5" id="services">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Our Services</h2>
+      <p>We provide cutting-edge IT solutions to help your business thrive</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h4>Web Development</h4>
+          <p>Custom websites and web applications built with modern technologies.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Mobile Apps</h4>
+          <p>Native and cross-platform mobile applications for iOS and Android.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cloud"></i></div>
+          <h4>Cloud Solutions</h4>
+          <p>Scalable cloud infrastructure and migration services.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Cybersecurity</h4>
+          <p>Comprehensive security audits and protection strategies.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h4>Data Analytics</h4>
+          <p>Big data solutions and business intelligence tools.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h4>IT Support</h4>
+          <p>24/7 technical support and maintenance services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Top Members Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Our Top Members</h2>
+      <p>Meet some of our most active and influential professionals</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="profile-card">
+          <div class="profile-header"></div>
+          <img src="https://media.istockphoto.com/id/1598828828/photo/portrait-of-successful-mature-boss-senior-businessman-in-business-suit-looking-at-camera-and.jpg?s=612x612&w=0&k=20&c=rDFntGhTIr4qIp4aasGq0fMgKszA23kAsWHmnJ7m1AU=" class="profile-img" alt="Ahmed Khan">
+          <h5>Ahmed Khan</h5>
+          <p>Senior Software Engineer</p>
+          <button class="profile-connect-btn">Connect</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="profile-card">
+          <div class="profile-header"></div>
+          <img src="https://media.istockphoto.com/id/1310814041/photo/portrait-of-a-businesswoman-standing-in-a-a-modern-office.jpg?s=612x612&w=0&k=20&c=rLDYEGaGfbFq6mJPLc2FHjc6KBKyJETu38y4a3x11cM=" class="profile-img" alt="Sara Ahmed">
+          <h5>Alina Ali</h5>
+          <p>Product Manager</p>
+          <button class="profile-connect-btn">Connect</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="profile-card">
+          <div class="profile-header"></div>
+          <img src="https://media.gettyimages.com/id/1437209154/photo/portrait-of-confident-young-asian-man-standing-in-creative-office.jpg?s=612x612&w=gi&k=20&c=hDG9XgAEMFmh65lXZVJkrhH0Y4_FlyNoxs7KLXMhVVI=" class="profile-img" alt="Omar Farooq">
+          <h5>Omar Farooq</h5>
+          <p>Data Scientist</p>
+          <button class="profile-connect-btn">Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-5" id="team">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Meet Our Team</h2>
+      <p>Experienced professionals dedicated to your success</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" class="team-img" alt="Ali Raza">
+          <div class="team-info">
+            <h5>Ali Raza</h5>
+            <p>Manager</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" class="team-img" alt="Fatima Zahra">
+          <div class="team-info">
+            <h5>Fatima Zahra</h5>
+            <p>CTO</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" class="team-img" alt="Hassan Malik">
+          <div class="team-info">
+            <h5>Hassan Malik</h5>
+            <p>Lead Developer</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573497019236-17f8177b81e8?auto=format&fit=crop&w=800&q=80" class="team-img" alt="Ayesha Siddiqa">
+          <div class="team-info">
+            <h5>Ayesha Siddiqa</h5>
+            <p>UI/UX Designer</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-behance"></i></a>
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Counters Section -->
+<section class="py-5 text-center bg-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3" data-aos="fade-up"><div class="counter" data-count="50000">0</div><p>Members</p></div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="100"><div class="counter" data-count="12000">0</div><p>Connections</p></div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="200"><div class="counter" data-count="850">0</div><p>Companies</p></div>
+      <div class="col-md-3" data-aos="fade-up" data-aos-delay="300"><div class="counter" data-count="98">0</div><p>% Satisfaction</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5>Mellional IT Solutions</h5>
+        <p>Connect. Collaborate. Succeed.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5>Newsletter</h5>
+        <form>
+          <input type="email" class="form-control mb-2" placeholder="Your email">
+          <button class="btn btn-primary w-100">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center mb-0">
+      © 2025 <strong>Mellional IT Solutions</strong>. All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1000, once: true });
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Animated Counters
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-count');
+    const count = +counter.innerText.replace(/\D/g,'');
+    const speed = 200;
+    const inc = target / speed;
+    if(count < target){
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target.toLocaleString() + (target === 98 ? '%' : '+');
+    }
+  };
+  const observer = new IntersectionObserver((entries) => {
+    if(entries[0].isIntersecting) updateCount();
+  }, {threshold: 0.5});
+  observer.observe(counter);
+});
+
+// Interest buttons toggle in modal
+document.querySelectorAll('.interest-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.interest-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
